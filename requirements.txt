@@ -1,0 +1,19 @@
+# Core quantum computing
+# NOTE: this exact combination (qiskit 0.40.0 + qiskit-aer 0.11.2 + numpy
+# 1.24.4 + scipy 1.10.0) is verified to install and run cleanly from a
+# clean venv - see the other repos in this portfolio for the same pin set
+# and the reasoning (newer qiskit-aer pulls in qiskit-terra symbols that
+# don't exist in the terra version qiskit==0.40.0 depends on).
+qiskit==0.40.0
+qiskit-aer==0.11.2
+
+# Visualization
+matplotlib==3.7.1
+pylatexenc==2.10
+
+# Scientific computing
+numpy==1.24.4
+scipy==1.10.0
+
+# Testing
+pytest==7.3.1
