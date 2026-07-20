@@ -94,7 +94,7 @@ Unlike a demo that just prints "it worked," this implementation is checked at th
 
 - **Oracle correctness**: `test_oracle.py` builds the actual quantum circuit for every $s$ and every input $x$ ($n$ up to 4, so exhaustive, not sampled) and checks the resulting statevector against a plain-Python reference implementation of the same function, confirming $f(x) = f(x \oplus s)$ and the correct one-to-one / two-to-one cardinality in every case.
 - **Linear algebra correctness**: `test_linalg_gf2.py` checks the from-scratch $GF(2)$ solver against hand-computed examples and, for $n=4$, against every possible nonzero secret's full orthogonal complement.
-- **End-to-end correctness**: `test_simon.py` runs the complete circuit-plus-classical-postprocessing pipeline (not the classical reference) for every nonzero secret at $n=3$, a sample of secrets at $n=5$, and the $s=0$ edge case at $n=3$-$5$, and separately checks that every raw measurement satisfies $y \cdot s \equiv 0 \pmod{2}$ as an independent sanity check that doesn't rely on the solver being correct.
+- **End-to-end correctness**: `test_simon.py` runs the complete circuit-plus-classical-postprocessing pipeline (not the classical reference) for every nonzero secret at $n=3$, a sample of secrets at $n=5$, and the $s=0$ edge case at $n=3$ to $n=5$, and separately checks that every raw measurement satisfies $y \cdot s \equiv 0 \pmod{2}$ as an independent sanity check that doesn't rely on the solver being correct.
 
 All 21 tests pass from a clean install. A broader manual stress test (32 random trials, $n=3$ through $n=7$, including several $s=0$ cases) also succeeded in every case, each within a single round of 512 shots.
 
